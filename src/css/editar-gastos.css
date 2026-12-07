@@ -1,0 +1,1107 @@
+:root {
+    --verde: #2E7D32;
+    --verde-escuro: #236629;
+    --verde-claro: #E8F5E9;
+
+    --branco: #FFFFFF;
+    --cinza-escuro: #212121;
+    --cinza: #616161;
+    --cinza-claro: #F5F5F5;
+    --borda: #E0E0E0;
+
+    --vermelho: #D32F2F;
+    --vermelho-escuro: #B71C1C;
+    --vermelho-claro: #FFEBEE;
+    --amarelo-borda: #FFB300;
+    --amarelo-claro: #FFF8E1;
+    --amarelo-texto: #B26A00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    color: var(--cinza-escuro);
+    background-color: var(--branco);
+    line-height: 1.4;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* =========================
+   CABEÇALHO E BOTÃO DO TEMA
+========================= */
+
+.topbar,
+.cabecalho-principal {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    background-color: var(--verde);
+    color: var(--branco);
+}
+
+
+.cabecalho-principal h1 {
+    margin: 0;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+}
+
+.botao-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 8px 16px;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.botao-tema:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.botao-tema:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+}
+
+/* =========================
+   ESTRUTURA E MENU LATERAL
+========================= */
+
+.page-layout,
+.layout-principal {
+    display: grid;
+    grid-template-columns: 242px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+
+    max-width: 1600px;
+    margin: 0;
+    padding: 20px;
+}
+
+.page-layout.menu-recolhido {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sidebar {
+    width: 100%;
+    background-color: #FAFAFA;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.sidebar.oculta {
+    display: none;
+}
+
+.menu-interno {
+    padding: 18px 14px;
+}
+
+.menu-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 6px 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--borda-cor);
+}
+
+.menu-cabecalho span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--cinza);
+}
+
+.fechar-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--cinza);
+
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.fechar-menu svg {
+    width: 20px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fechar-menu:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+    color: var(--cinza-escuro);
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-links li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 14px;
+    border-radius: 8px;
+
+    color: var(--cinza-escuro);
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-links li a svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu-links li a:hover {
+    background-color: var(--verde-claro);
+    color: var(--verde);
+}
+
+.menu-links li a.ativo {
+    background-color: var(--verde);
+    color: var(--branco);
+}
+
+/* Fundo escuro (overlay) quando o menu abre no mobile */
+.fundo-menu {
+    display: none;
+}
+
+/* Botão para reabrir o menu */
+.abrir-menu {
+    display: none;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 16px;
+    padding: 9px 14px;
+
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.abrir-menu svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.abrir-menu:hover {
+    background-color: var(--verde-claro);
+    border-color: var(--verde);
+}
+
+.page-layout.menu-recolhido .abrir-menu {
+    display: inline-flex;
+}
+
+/* =========================
+        TÍTULOS
+========================= */
+
+.main-content {
+    min-width: 0;
+}
+
+.page-heading {
+    margin: 5px 0 24px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    margin-top: 5px;
+    color: var(--cinza);
+    font-size: 16px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.section-heading p {
+    margin-top: 5px;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+/* =========================
+   CARTÃO DO FORMULÁRIO
+========================= */
+
+.expense-card {
+    width: 100%;
+    padding: 27px;
+
+    background-color: var(--branco);
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(33, 33, 33, 0.04);
+}
+
+/* =========================
+   CAMPOS DO FORMULÁRIO
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+
+    border: 1px solid #D5D9DD;
+    border-radius: 8px;
+
+    background-color: var(--branco);
+    color: var(--cinza-escuro);
+
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.13);
+}
+
+/* Realce no campo Valor conforme o tipo (positivo/negativo) */
+.form-group input.valor-negativo {
+    border-left: 4px solid var(--vermelho);
+    font-weight: 600;
+}
+
+.form-group input.valor-negativo:focus {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.13);
+}
+
+.form-group input.valor-positivo {
+    border-left: 4px solid var(--verde);
+    font-weight: 600;
+}
+
+.form-group input.valor-positivo:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.13);
+}
+
+/* Estados de validação (JavaScript) */
+.form-group input.invalido,
+.form-group select.invalido {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.12);
+}
+
+.field-error {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--vermelho);
+    min-height: 18px;
+}
+
+/* =========================
+   TIPO DE MOVIMENTAÇÃO
+========================= */
+
+.type-fieldset {
+    margin-top: 24px;
+    border: none;
+}
+
+.type-fieldset legend {
+    margin-bottom: 9px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.type-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.type-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.type-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-width: 142px;
+    min-height: 45px;
+    padding: 9px 17px;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    background-color: var(--branco);
+    color: var(--cinza);
+
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Estilo Saída (Negativo - Vermelho) */
+.type-option.option-saida input {
+    accent-color: var(--vermelho);
+}
+
+.type-option.option-saida.selected,
+.type-option.option-saida:has(input:checked) {
+    background-color: var(--vermelho);
+    border-color: var(--vermelho);
+    color: var(--branco);
+}
+
+/* Estilo Entrada (Positivo - Verde) */
+.type-option.option-entrada input {
+    accent-color: var(--verde);
+}
+
+.type-option.option-entrada.selected,
+.type-option.option-entrada:has(input:checked) {
+    background-color: var(--verde);
+    border-color: var(--verde);
+    color: var(--branco);
+}
+
+.type-option input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.type-icon {
+    font-size: 20px;
+}
+
+/* Cartão indicador de quantia positiva/negativa */
+.amount-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 45px;
+    padding: 9px 16px;
+
+    border-radius: 8px;
+    border: 1px solid transparent;
+
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.amount-indicator.negativo {
+    background-color: var(--vermelho-claro);
+    border-color: #EF9A9A;
+    color: var(--vermelho-escuro);
+}
+
+.amount-indicator.positivo {
+    background-color: var(--verde-claro);
+    border-color: #A5D6A7;
+    color: var(--verde-escuro);
+}
+
+.amount-badge {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.amount-value {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* =========================
+   INFORMAÇÕES DO LIMITE
+========================= */
+
+.budget-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 25px;
+    padding: 15px 17px;
+
+    background-color: var(--cinza-claro);
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.budget-info.ultrapassou {
+    background-color: var(--amarelo-claro);
+    border-color: var(--amarelo-borda);
+}
+
+.budget-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde);
+
+    font-size: 22px;
+}
+
+.budget-text {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    flex: 1;
+}
+
+.budget-text span {
+    font-size: 14px;
+}
+
+.budget-text strong {
+    color: var(--verde);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.budget-warning {
+    width: 100%;
+    color: var(--amarelo-texto);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.budget-link {
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    color: var(--verde);
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.budget-link:hover {
+    background-color: var(--verde-claro);
+}
+
+/* =========================
+   BANNER DE FEEDBACK (JS)
+========================= */
+
+.feedback-banner {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.feedback-banner.sucesso {
+    background-color: var(--verde-claro);
+    border-color: var(--verde);
+    color: var(--verde-escuro);
+}
+
+.feedback-banner.erro {
+    background-color: var(--vermelho-claro);
+    border-color: var(--vermelho);
+    color: var(--vermelho-escuro);
+}
+
+/* =========================
+        BOTÕES DE AÇÃO
+========================= */
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-top: 28px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 190px;
+    min-height: 48px;
+    padding: 12px 22px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.button-secondary {
+    border-color: var(--verde);
+    background-color: transparent;
+    color: var(--verde);
+}
+
+.button-secondary:hover {
+    background-color: var(--verde-claro);
+}
+
+.button-primary {
+    background-color: var(--verde);
+    color: var(--branco);
+}
+
+.button-primary:hover {
+    background-color: var(--verde-escuro);
+}
+
+.button:focus-visible {
+    outline: 3px solid rgba(46, 125, 50, 0.3);
+    outline-offset: 3px;
+}
+
+/* =========================
+     CORES DO MODO ESCURO
+========================= */
+
+body.modo-escuro {
+    background-color: #121212 !important;
+    color: #F5F5F5 !important;
+    color-scheme: dark;
+}
+
+/* Fundos das áreas de conteúdo */
+
+body.modo-escuro main,
+body.modo-escuro section,
+body.modo-escuro aside,
+body.modo-escuro .layout-principal,
+body.modo-escuro .barra-lateral,
+body.modo-escuro .card,
+body.modo-escuro .card-body,
+body.modo-escuro .container,
+body.modo-escuro .container-fluid,
+body.modo-escuro .tabela-responsiva {
+    background-color: #1E1E1E !important;
+    color: #F5F5F5 !important;
+    border-color: #424242 !important;
+}
+
+body.modo-escuro .layout-principal,
+body.modo-escuro main.main-content {
+    background-color: transparent !important;
+}
+
+/* Textos */
+
+body.modo-escuro h1,
+body.modo-escuro h2,
+body.modo-escuro h3,
+body.modo-escuro h4,
+body.modo-escuro p,
+body.modo-escuro label,
+body.modo-escuro legend,
+body.modo-escuro th,
+body.modo-escuro td,
+body.modo-escuro .form-label,
+body.modo-escuro .text-dark,
+body.modo-escuro .text-body,
+body.modo-escuro .text-secondary {
+    color: #F5F5F5 !important;
+}
+
+body.modo-escuro .subtitle,
+body.modo-escuro .section-heading p,
+body.modo-escuro .menu-cabecalho span {
+    color: #BDBDBD !important;
+}
+
+/* Campos de preenchimento */
+
+body.modo-escuro input,
+body.modo-escuro select,
+body.modo-escuro textarea,
+body.modo-escuro .form-control,
+body.modo-escuro .form-select {
+    background-color: #2A2A2A !important;
+    color: #F5F5F5 !important;
+    border-color: #555555 !important;
+}
+
+body.modo-escuro input.valor-negativo {
+    border-left: 4px solid #EF5350 !important;
+}
+
+body.modo-escuro input.valor-positivo {
+    border-left: 4px solid #66BB6A !important;
+}
+
+body.modo-escuro input::placeholder,
+body.modo-escuro textarea::placeholder {
+    color: #BDBDBD !important;
+}
+
+/* Tabelas */
+
+body.modo-escuro table,
+body.modo-escuro .table {
+    background-color: #1E1E1E !important;
+    color: #F5F5F5 !important;
+}
+
+body.modo-escuro th {
+    background-color: #2A2A2A !important;
+}
+
+body.modo-escuro td,
+body.modo-escuro th {
+    border-color: #424242 !important;
+}
+
+body.modo-escuro .table > :not(caption) > * > * {
+    background-color: #1E1E1E !important;
+    color: #F5F5F5 !important;
+    border-color: #424242 !important;
+}
+
+/* Classes de fundo do Bootstrap */
+
+body.modo-escuro .bg-white,
+body.modo-escuro .bg-light,
+body.modo-escuro .table-light {
+    background-color: #1E1E1E !important;
+    color: #F5F5F5 !important;
+}
+
+/* Links e botões de ação */
+
+body.modo-escuro a:not(.btn):not(.btn-customizado) {
+    color: #A5D6A7;
+}
+
+body.modo-escuro .topbar a {
+    color: #FFFFFF !important;
+}
+
+body.modo-escuro .menu-links li a {
+    color: #A5D6A7 !important;
+}
+
+body.modo-escuro .menu-links li a:hover {
+    background-color: rgba(165, 214, 167, 0.12);
+}
+
+body.modo-escuro .menu-links li a.ativo {
+    background-color: var(--verde);
+    color: #FFFFFF !important;
+}
+
+body.modo-escuro .fechar-menu {
+    color: #BDBDBD;
+}
+
+body.modo-escuro .fechar-menu:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+body.modo-escuro .abrir-menu {
+    background-color: #1E1E1E;
+    border-color: #424242;
+    color: #A5D6A7;
+}
+
+body.modo-escuro .abrir-menu:hover {
+    background-color: rgba(165, 214, 167, 0.12);
+    border-color: #A5D6A7;
+}
+
+body.modo-escuro .btn-customizado,
+body.modo-escuro .btn-success,
+body.modo-escuro .btn-primary,
+body.modo-escuro .button-primary {
+    color: #FFFFFF !important;
+}
+
+body.modo-escuro .button-secondary {
+    border-color: #A5D6A7;
+    color: #A5D6A7;
+}
+
+body.modo-escuro .button-secondary:hover {
+    background-color: rgba(165, 214, 167, 0.12);
+}
+
+/* Componentes específicos da página no modo escuro */
+
+body.modo-escuro .type-option {
+    background-color: #2A2A2A;
+    border-color: #555555;
+    color: #E0E0E0 !important;
+}
+
+body.modo-escuro .type-option.option-saida.selected,
+body.modo-escuro .type-option.option-saida:has(input:checked) {
+    background-color: #C62828;
+    border-color: #EF5350;
+    color: #FFFFFF !important;
+}
+
+body.modo-escuro .type-option.option-entrada.selected,
+body.modo-escuro .type-option.option-entrada:has(input:checked) {
+    background-color: var(--verde);
+    border-color: #66BB6A;
+    color: #FFFFFF !important;
+}
+
+body.modo-escuro .amount-indicator.negativo {
+    background-color: rgba(211, 47, 47, 0.18);
+    border-color: #EF5350;
+    color: #FF8A80;
+}
+
+body.modo-escuro .amount-indicator.positivo {
+    background-color: rgba(46, 125, 50, 0.22);
+    border-color: #66BB6A;
+    color: #A5D6A7;
+}
+
+body.modo-escuro .budget-info {
+    background-color: #2A2A2A;
+    border-color: #424242;
+}
+
+body.modo-escuro .budget-info.ultrapassou {
+    background-color: #332900;
+    border-color: var(--amarelo-borda);
+}
+
+body.modo-escuro .budget-icon {
+    background-color: rgba(46, 125, 50, 0.28);
+    color: #A5D6A7;
+}
+
+body.modo-escuro .budget-text strong,
+body.modo-escuro .budget-link {
+    color: #A5D6A7;
+}
+
+body.modo-escuro .budget-warning {
+    color: #FFD54F;
+}
+
+body.modo-escuro .feedback-banner.sucesso {
+    background-color: #1B3320;
+    border-color: #4CAF50;
+    color: #A5D6A7;
+}
+
+body.modo-escuro .feedback-banner.erro {
+    background-color: #3B1818;
+    border-color: #EF5350;
+    color: #FFCDD2;
+}
+
+/* =========================
+        RESPONSIVIDADE
+========================= */
+
+@media (max-width: 900px) {
+    .page-layout,
+    .layout-principal {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .page-layout.menu-recolhido {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .expense-card {
+        padding: 22px;
+    }
+
+    .form-grid {
+        gap: 16px;
+    }
+
+    .button {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+@media (max-width: 650px) {
+    .topbar,
+    .cabecalho-principal {
+        min-height: 60px;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .botao-tema {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+
+    .page-layout,
+    .layout-principal {
+        display: block;
+        padding: 17px 14px 28px;
+    }
+
+    /* Menu vira gaveta lateral (drawer) no celular com fundoMenu */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1001;
+        width: 265px;
+        max-width: 82vw;
+        height: 100vh;
+        overflow-y: auto;
+        border-radius: 0 12px 12px 0;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .sidebar.oculta {
+        display: block;
+    }
+
+    .sidebar.aberto {
+        transform: translateX(0);
+    }
+
+    .fundo-menu {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background-color: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .fundo-menu.ativo {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .abrir-menu {
+        display: inline-flex;
+    }
+
+    .page-heading {
+        margin: 0 0 19px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .expense-card {
+        padding: 18px 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .type-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .type-option {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .amount-indicator {
+        justify-content: space-between;
+    }
+
+    .budget-info {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .budget-text {
+        display: block;
+    }
+
+    .budget-text span,
+    .budget-text strong {
+        display: block;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 11px;
+        margin-top: 23px;
+    }
+
+    .button  {
+        width: 100%;
+        min-height: 48px;
+    }
+}

@@ -1,0 +1,62 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: Meus Gastos
+message: >-
+  Repositório padrão para o Eixo 1 - Projeto 1: Aplicações
+  Web da PUC Minas.
+type: software
+authors:
+  - given-names: Paulo Henrique
+    family-names: de Oliveira Eufrazio dos Santos
+    email: paulohenriquedeoliveira2006@gmail.com
+    affiliation: PUC Minas
+  - given-names: Kênia Cristina
+    family-names: Alves de Souza
+    email: keniaalves596@gmail.com
+    affiliation: PUC Minas
+  - given-names: Cauan
+    family-names: Moronhe Lopes
+    email: cauanmoronhelopes@gmail.com
+    affiliation: PUC Minas
+  - given-names: Rafael
+    family-names : Paiva Moura Diniz Lara
+    e-mail: rafaelpaiva102017@gmail.com
+    affiliation: Puc Minas
+  - given-names: Isadora
+    family-names: Ribeiro Tavares
+    email: isadorartav@gmail.com
+    affiliation: PUC Minas
+  - given-names: Victor
+    family-names: Fioravante da Silva Barcelos 
+    e-mail: gestordetrafegofioravante@gmail.com
+    affiliation: Puc Minas
+  - given-names: Marco
+    family-names: Rodrigo Costa
+    name-suffix: Prof.
+    email: marco.rodrigo@pucminas.edu.br
+    affiliation: PUC Minas
+    orcid: 'https://orcid.org/0000-0002-6193-3205'
+repository-code: >-
+  https://github.com/ICEI-PUC-Minas-PMV-SI/PMV-SI-2026-2-PE1-T3-G03-MeusGastos
+abstract: >-
+  O "Meus Gastos" é uma aplicação web responsiva desenvolvida para auxiliar no controle digital de despesas pessoais, 
+  podendo ser utilizada tanto em computadores quanto em dispositivos móveis. O projeto parte da dificuldade de grande 
+  parte da população em organizar suas finanças, em um cenário de pouca educação financeira e de alto endividamento 
+  das famílias brasileiras, e é voltado a pessoas economicamente ativas, com renda fixa ou variável, que desejam acompanhar
+  seus gastos de forma mais clara.
+
+  A aplicação permite cadastrar, editar, excluir e pesquisar despesas, informando descrição, valor, categoria e data, 
+  além de filtrá-las por categoria e período. Também apresenta uma visão consolidada dos gastos e sua distribuição 
+  entre as categorias, e permite definir um limite mensal, informando quanto já foi utilizado e quanto ainda está disponível. 
+  Os dados ficam salvos no armazenamento local do navegador, permanecendo disponíveis quando a aplicação é aberta novamente.
+keywords:
+  - Desenvolvimento Web
+  - HTML
+  - CSS
+  - JavaScript
+  - Controle de gastos
+  - Finanças pessoais
+  - Aplicação responsiva
+date-released: '2026-11-29'

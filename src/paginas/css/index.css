@@ -1,0 +1,119 @@
+.principal {
+    font-family: 'Poppins', sans-serif;
+}
+
+.cabecalho {
+    background-color: #2E7D32;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.cabecalho h1 {
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.barra-lateral {
+    width: 250px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    background-color: #F5F5F5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px 15px;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.conteudoPrincipal {
+    width: 100%;
+    max-width: 720px;
+    background-color: #F5F5F5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 25px;
+}
+
+.subtitulo {
+    font-size: 24px;
+    font-weight: 500;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.subtitulo:first-child {
+    margin-top: 0;
+}
+
+.detalhes {
+    color: #616161;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    background-color: #2E7D32;
+}
+
+.botao {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: #2E7D32;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    padding: 6px 16px;
+}
+
+.botao:hover {
+    background-color: #1B5E20;
+    color: #FFFFFF;
+}
+
+@media (max-width: 767.98px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .barra-lateral {
+        width: 100%;
+        align-self: stretch;
+    }
+}
+.botao-tema {
+    margin-left: auto;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+body.modo-escuro {
+    --fundo-principal: #121212;
+    --fundo-cartao: #1E1E1E;
+    --texto-principal: #F5F5F5;
+    --texto-secundario: #BDBDBD;
+    --cor-destaque: #66BB6A;
+    --borda-cor: #424242;
+    --fundo-hover: #2E3B2F;
+}
+
+body.modo-escuro .vermelho {
+    color: #EF5350;
+}

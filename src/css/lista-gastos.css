@@ -1,0 +1,414 @@
+
+/* CONFIGURAÇÃO GERAL */
+
+.pagina-lista-gastos {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Poppins", Arial, sans-serif;
+
+    --fundo-pagina: #F5F5F5;
+    --fundo-painel: #FFFFFF;
+    --cor-texto: #212121;
+    --cor-borda: #DDDDDD;
+    --fundo-tabela: #EEEEEE;
+    --fundo-campo: #FFFFFF;
+    --cor-menu: #424242;
+    --fundo-hover: #E8F5E9;
+    --cor-hover: #2E7D32;
+
+    background-color: var(--fundo-pagina);
+    color: var(--cor-texto);
+}
+
+.pagina-lista-gastos * {
+    box-sizing: border-box;
+}
+
+/* RESPEITA O ATRIBUTO HIDDEN */
+
+.pagina-lista-gastos [hidden] {
+    display: none !important;
+}
+
+/* MODO ESCURO */
+
+body.modo-escuro.pagina-lista-gastos {
+    --fundo-pagina: #121212;
+    --fundo-painel: #1E1E1E;
+    --cor-texto: #F5F5F5;
+    --cor-borda: #424242;
+    --fundo-tabela: #2A2A2A;
+    --fundo-campo: #2A2A2A;
+    --cor-menu: #F5F5F5;
+    --fundo-hover: #2A2A2A;
+    --cor-hover: #A5D6A7;
+}
+
+/* CABEÇALHO */
+
+.pagina-lista-gastos > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 18px 20px;
+
+    background-color: #2E7D32;
+    color: #FFFFFF;
+}
+
+.pagina-lista-gastos > header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.pagina-lista-gastos .botoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagina-lista-gastos .botao-tema {
+    padding: 9px 16px;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 6px;
+
+    background-color: transparent;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.pagina-lista-gastos .botao-tema:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.pagina-lista-gastos .layout-principal {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+
+    padding: 18px 10px;
+    min-height: calc(100vh - 70px);
+}
+
+/* MENU LATERAL */
+
+.pagina-lista-gastos .sidebar {
+    width: 240px;
+    flex: 0 0 240px;
+
+    padding: 12px;
+
+    background-color: var(--fundo-painel);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+}
+
+.pagina-lista-gastos .menu-interno {
+    width: 100%;
+}
+
+/* CABEÇALHO DO MENU */
+
+.pagina-lista-gastos .menu-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px 6px 18px;
+    margin-bottom: 14px;
+
+    border-bottom: 1px solid var(--cor-borda);
+
+    color: var(--cor-menu);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* BOTÃO FECHAR MENU */
+
+.pagina-lista-gastos .fechar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 4px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: transparent;
+    color: var(--cor-menu);
+
+    cursor: pointer;
+}
+
+.pagina-lista-gastos .fechar-menu:hover {
+    background-color: var(--fundo-hover);
+}
+
+.pagina-lista-gastos .fechar-menu svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+/* LISTA DE LINKS */
+
+.pagina-lista-gastos .menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.pagina-lista-gastos .menu-links li {
+    width: 100%;
+}
+
+.pagina-lista-gastos .menu-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    border-radius: 7px;
+
+    color: var(--cor-menu);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* ÍCONES DO MENU */
+
+.pagina-lista-gastos .menu-links svg {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.pagina-lista-gastos .menu-links a:hover {
+    background-color: var(--fundo-hover);
+    color: var(--cor-hover);
+}
+
+/* PÁGINA ATUAL */
+
+.pagina-lista-gastos .menu-links a.ativo {
+    background-color: #2E7D32;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* FUNDO DO MENU */
+
+.pagina-lista-gastos .fundo-menu {
+    display: none;
+}
+
+/* CARTÃO PRINCIPAL */
+
+.pagina-lista-gastos main.cartao-lista {
+    flex: 1;
+    min-width: 0;
+
+    padding: 24px;
+
+    background-color: var(--fundo-painel);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+}
+
+.pagina-lista-gastos main h2 {
+    margin-top: 12px;
+    margin-bottom: 16px;
+
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* FILTROS */
+
+.pagina-lista-gastos .campo-filtro {
+    margin-bottom: 20px;
+}
+
+.pagina-lista-gastos .campo-filtro label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.pagina-lista-gastos .campo-filtro input,
+.pagina-lista-gastos .campo-filtro select {
+    width: 100%;
+    padding: 10px;
+
+    background-color: var(--fundo-campo);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* TABELA */
+
+.pagina-lista-gastos .tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 24px;
+}
+
+.pagina-lista-gastos table {
+    width: 100%;
+    min-width: 760px;
+
+    border-collapse: collapse;
+
+    background-color: var(--fundo-painel);
+    color: var(--cor-texto);
+}
+
+.pagina-lista-gastos th,
+.pagina-lista-gastos td {
+    padding: 12px;
+    text-align: left;
+
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.pagina-lista-gastos th {
+    background-color: var(--fundo-tabela);
+    font-weight: 600;
+}
+
+/* CONTROLES DE ORDENAÇÃO */
+
+.pagina-lista-gastos .controle-coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.pagina-lista-gastos .ordenar-coluna {
+    width: 100%;
+    max-width: 150px;
+    padding: 6px;
+
+    background-color: var(--fundo-campo);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* DESTAQUE DOS CAMPOS */
+
+.pagina-lista-gastos .ordenar-coluna:focus,
+.pagina-lista-gastos .campo-filtro input:focus,
+.pagina-lista-gastos .campo-filtro select:focus {
+    outline: 2px solid #2E7D32;
+    outline-offset: 2px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .pagina-lista-gastos > header {
+        padding: 15px;
+    }
+
+    .pagina-lista-gastos > header h1 {
+        font-size: 23px;
+    }
+
+    .pagina-lista-gastos .layout-principal {
+        flex-direction: column;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .pagina-lista-gastos .sidebar {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    .pagina-lista-gastos .menu-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pagina-lista-gastos main.cartao-lista {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .pagina-lista-gastos main h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pagina-lista-gastos > header {
+        flex-wrap: wrap;
+    }
+
+    .pagina-lista-gastos .botoes-cabecalho {
+        flex-wrap: wrap;
+    }
+
+    .pagina-lista-gastos .menu-links {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,140 @@
+
+/* CABEÇALHO E BOTÃO DO TEMA */
+
+.cabecalho-principal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cabecalho-principal h1 {
+  margin: 0;
+}
+
+.botao-tema {
+  padding: 8px 12px;
+  border: 1px solid #FFFFFF;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.botao-tema:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 600px) {
+  .cabecalho-principal {
+    flex-wrap: wrap;
+  }
+}
+
+/* CORES DO MODO ESCURO */
+
+body.modo-escuro {
+  background-color: #121212 !important;
+  color: #F5F5F5 !important;
+}
+
+/* FUNDOS DAS ÁREAS DE CONTEÚDO */
+
+body.modo-escuro main,
+body.modo-escuro section,
+body.modo-escuro aside,
+body.modo-escuro .layout-principal,
+body.modo-escuro .barra-lateral,
+body.modo-escuro .card,
+body.modo-escuro .card-body,
+body.modo-escuro .container,
+body.modo-escuro .container-fluid,
+body.modo-escuro .tabela-responsiva {
+  background-color: #1E1E1E !important;
+  color: #F5F5F5 !important;
+  border-color: #424242 !important;
+}
+
+/* TEXTOS */
+
+body.modo-escuro h1,
+body.modo-escuro h2,
+body.modo-escuro h3,
+body.modo-escuro h4,
+body.modo-escuro p,
+body.modo-escuro label,
+body.modo-escuro th,
+body.modo-escuro td,
+body.modo-escuro .form-label,
+body.modo-escuro .text-dark,
+body.modo-escuro .text-body,
+body.modo-escuro .text-secondary {
+  color: #F5F5F5 !important;
+}
+
+/* CAMPOS DE PREENCHIMENTO */
+
+body.modo-escuro input,
+body.modo-escuro select,
+body.modo-escuro textarea,
+body.modo-escuro .form-control,
+body.modo-escuro .form-select {
+  background-color: #2A2A2A !important;
+  color: #F5F5F5 !important;
+  border-color: #555555 !important;
+}
+
+body.modo-escuro input::placeholder,
+body.modo-escuro textarea::placeholder {
+  color: #BDBDBD !important;
+}
+
+/* TABELAS */
+
+body.modo-escuro table,
+body.modo-escuro .table {
+  background-color: #1E1E1E !important;
+  color: #F5F5F5 !important;
+}
+
+body.modo-escuro th {
+  background-color: #2A2A2A !important;
+}
+
+body.modo-escuro td,
+body.modo-escuro th {
+  border-color: #424242 !important;
+}
+
+body.modo-escuro .table > :not(caption) > * > * {
+  background-color: #1E1E1E !important;
+  color: #F5F5F5 !important;
+  border-color: #424242 !important;
+}
+
+/* CLASSES DE FUNDO DO BOOTSTRAP */
+
+body.modo-escuro .bg-white,
+body.modo-escuro .bg-light,
+body.modo-escuro .table-light {
+  background-color: #1E1E1E !important;
+  color: #F5F5F5 !important;
+}
+
+/* LINKS E BOTÕES DE AÇÃO */
+
+body.modo-escuro a:not(.btn):not(.btn-customizado) {
+  color: #A5D6A7;
+}
+
+body.modo-escuro .barra-lateral a {
+  color: #A5D6A7 !important;
+}
+
+body.modo-escuro .btn-customizado,
+body.modo-escuro .btn-success,
+body.modo-escuro .btn-primary {
+  color: #FFFFFF !important;
+}

@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lista de Gastos | Meus Gastos</title>
+
+    <!-- Fonte Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Arquivos CSS -->
+    <link rel="stylesheet" href="../css/tema.css">
+    <link rel="stylesheet" href="../css/lista-gastos.css">
+
+    <!-- JavaScript da página -->
+    <script src="../js/lista-gastos.js" defer></script>
+
+</head>
+
+<body class="pagina-lista-gastos">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-principal">
+
+        <h1>Meus Gastos</h1>
+
+        <div class="botoes-cabecalho">
+
+            <button
+                type="button"
+                class="botao-tema"
+                id="abrirMenu"
+                aria-controls="menu"
+                aria-expanded="false"
+                hidden>
+                Abrir menu
+            </button>
+
+            <button
+                type="button"
+                class="botao-tema"
+                id="botao-tema">
+                Ativar modo escuro
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <div class="layout-principal">
+
+        <!-- MENU LATERAL -->
+        <aside
+            class="sidebar"
+            id="menu"
+            aria-label="Menu de páginas">
+
+            <div class="menu-interno">
+
+                <!-- CABEÇALHO DO MENU -->
+                <div class="menu-cabecalho">
+
+                    <span>MENU</span>
+
+                    <button
+                        type="button"
+                        class="fechar-menu"
+                        id="fecharMenu"
+                        aria-label="Fechar menu">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <!-- LINKS DO MENU -->
+                <nav>
+
+                    <ul class="menu-links">
+
+                        <li>
+                            <a href="./index.html">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 11l9-7 9 7M5 10v10h14V10"/>
+                                </svg>
+
+                                Página Inicial
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="formulario.html">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 8v8M8 12h8"/>
+                                </svg>
+
+                                Novo Gasto
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                href="lista-gastos.html"
+                                class="ativo"
+                                aria-current="page">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>
+                                </svg>
+
+                                Lista de Gastos
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="editar-gastos.html">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/>
+                                </svg>
+
+                                Editar Gastos
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="limite-mensal.html">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <circle cx="12" cy="12" r="4"/>
+                                </svg>
+
+                                Limite Mensal
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="categorias.html">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 12V4h8l10 10-8 8L3 12z"/>
+                                    <circle cx="7.5" cy="7.5" r="1.5"/>
+                                </svg>
+
+                                Categorias
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="resumo-mensal.html">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+                                </svg>
+
+                                Resumo Mensal
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+            </div>
+
+        </aside>
+
+        <!-- FUNDO DO MENU -->
+        <div
+            class="fundo-menu"
+            id="fundoMenu"
+            hidden>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="cartao-lista">
+
+            <h2>Lista de Gastos</h2>
+
+            <p>
+                Consulte e acompanhe os gastos registrados.
+            </p>
+
+            <!-- PESQUISA -->
+            <div class="campo-filtro">
+
+                <label for="pesquisa">
+                    Pesquisar gasto
+                </label>
+
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Digite o nome do gasto">
+
+            </div>
+
+            <!-- FILTRO DE CATEGORIA -->
+            <div class="campo-filtro">
+
+                <label for="categoria">
+                    Categoria
+                </label>
+
+                <select id="categoria">
+
+                    <option value="todas">
+                        Todas as categorias
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- TABELA DE GASTOS -->
+            <div class="tabela-responsiva">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <!-- DESCRIÇÃO -->
+                            <th>
+
+                                <div class="controle-coluna">
+
+                                    <span>Descrição</span>
+
+                                    <select
+                                        class="ordenar-coluna"
+                                        data-coluna="0"
+                                        aria-label="Ordenar por descrição">
+
+                                        <option value="">Ordenar</option>
+                                        <option value="az">A–Z</option>
+                                        <option value="za">Z–A</option>
+
+                                    </select>
+
+                                </div>
+
+                            </th>
+
+                            <!-- CATEGORIA -->
+                            <th>
+
+                                <div class="controle-coluna">
+
+                                    <span>Categoria</span>
+
+                                    <select
+                                        class="ordenar-coluna"
+                                        data-coluna="1"
+                                        aria-label="Ordenar por categoria">
+
+                                        <option value="">Ordenar</option>
+                                        <option value="az">A–Z</option>
+                                        <option value="za">Z–A</option>
+
+                                    </select>
+
+                                </div>
+
+                            </th>
+
+                            <!-- DATA -->
+                            <th>
+
+                                <div class="controle-coluna">
+
+                                    <span>Data</span>
+
+                                    <select
+                                        class="ordenar-coluna"
+                                        data-coluna="2"
+                                        aria-label="Ordenar por data">
+
+                                        <option value="">Ordenar</option>
+                                        <option value="recentes">Mais recente</option>
+                                        <option value="antigas">Mais antiga</option>
+
+                                    </select>
+
+                                </div>
+
+                            </th>
+
+                            <!-- VALOR -->
+                            <th>
+
+                                <div class="controle-coluna">
+
+                                    <span>Valor</span>
+
+                                    <select
+                                        class="ordenar-coluna"
+                                        data-coluna="3"
+                                        aria-label="Ordenar por valor">
+
+                                        <option value="">Ordenar</option>
+                                        <option value="maior">Maior valor</option>
+                                        <option value="menor">Menor valor</option>
+
+                                    </select>
+
+                                </div>
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <!-- OS GASTOS SERÃO CARREGADOS PELO JAVASCRIPT -->
+                    <tbody id="lista-gastos">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- FUNCIONAMENTO DO MENU LATERAL -->
+    <script>
+        (function () {
+
+            const menu = document.getElementById("menu");
+            const botaoFechar = document.getElementById("fecharMenu");
+            const botaoAbrir = document.getElementById("abrirMenu");
+            const fundoMenu = document.getElementById("fundoMenu");
+
+            if (!menu || !botaoFechar || !botaoAbrir || !fundoMenu) {
+                return;
+            }
+
+            function fecharMenu() {
+                menu.hidden = true;
+                fundoMenu.hidden = true;
+
+                botaoAbrir.hidden = false;
+                botaoAbrir.setAttribute("aria-expanded", "false");
+
+                botaoAbrir.focus();
+            }
+
+            function abrirMenu() {
+                menu.hidden = false;
+                fundoMenu.hidden = true;
+
+                botaoAbrir.hidden = true;
+
+                botaoFechar.focus();
+            }
+
+            botaoFechar.addEventListener("click", fecharMenu);
+
+            botaoAbrir.addEventListener("click", abrirMenu);
+
+            fundoMenu.addEventListener("click", fecharMenu);
+
+        })();
+    </script>
+
+</body>
+</html>

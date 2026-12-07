@@ -1,0 +1,76 @@
+Explicação do db.json
+
+O db.json é onde ficam salvos os dados do Meus Gastos.
+uso o json-server, que lê esse arquivo e cria os links
+que as páginas usam para buscar e salvar os dados.
+Coloquei a explicação aqui porque arquivo .json não aceita comentário.
+
+
+Como rodar:
+1 - abrir o terminal e entrar na pasta: cd src\data
+2 - rodar: npx json-server db.json --port 3000
+3 - abrir as páginas pelo Live Server
+
+
+Depois de rodar, os dados ficam nesses links:
+http://localhost:3000/gastos
+http://localhost:3000/categorias
+http://localhost:3000/limites
+
+
+O db.json tem 3 listas: categorias, gastos e limites
+
+
+categorias
+São os tipos de gasto (Alimentação, Lazer...)
+- id: número da categoria, não pode repetir
+- nome: o nome que aparece na tela
+
+ex: { "id": 1, "nome": "Alimentação" }
+
+As que já estão cadastradas:
+1 Alimentação, 2 Moradia, 3 Transporte, 4 Saúde, 5 Educação,
+6 Lazer, 7 Compras, 8 Contas, 9 Outros
+
+
+gastos
+São os gastos que a pessoa cadastrou (e também o dinheiro que entrou)
+- id: número do gasto, não pode repetir
+- descricao: nome do gasto, ex: "Mercado"
+- valor: o valor em número com ponto, ex: 180.00 (sem R$ e sem vírgula, a página arruma isso)
+- categoriaId: o id da categoria, ex: 1 é Alimentação
+  (salva só o id, assim se mudar o nome da categoria o gasto não quebra)
+- data: ano-mês-dia, ex: "2026-09-15" (é o mesmo formato que o input date devolve)
+- tipo: "saida" se for gasto ou "entrada" se for dinheiro que entrou, tipo salário
+
+ex: { "id": 17, "descricao": "Mercado", "valor": 180.00, "categoriaId": 1, "data": "2026-09-15", "tipo": "saida" }
+
+
+
+
+limites
+É o máximo que a pessoa quer gastar no mês
+- id: número do limite, não pode repetir
+- mes: ano-mês, ex: "2026-09"
+- valor: o valor do limite, ex: 1000.00
+
+ex: { "id": 3, "mes": "2026-09", "valor": 1000.00 }
+
+Deixei junho sem limite de propósito, para testar quando aparece "Não definido".
+
+
+oq não fica salvo no db.json:
+O total gasto, o disponível e os valores do gráfico não ficam salvos.
+A página calcula na hora usando os gastos:
+total gasto = soma dos gastos do mês que são "saida"
+disponível = limite do mês - total gasto
+Assim se alguém editar ou apagar um gasto, tudo já atualiza sozinho.
+
+
+Qual página usa o quê:
+Novo Gasto      -> cria em "gastos"
+Lista de Gastos -> lê e apaga em "gastos"
+Editar Gastos   -> lê e altera em "gastos"
+Categorias      -> cria, altera e apaga em "categorias"
+Limite Mensal   -> lê e salva em "limites"
+Resumo Mensal   -> só lê "gastos", "categorias" e "limites"

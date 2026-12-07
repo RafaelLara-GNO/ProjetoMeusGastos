@@ -1,0 +1,286 @@
+{
+  "categorias": [
+    {
+      "id": "1",
+      "nome": "Alimentação"
+    },
+    {
+      "id": "2",
+      "nome": "Moradia"
+    },
+    {
+      "id": "3",
+      "nome": "Transporte"
+    },
+    {
+      "id": "4",
+      "nome": "Saúde"
+    },
+    {
+      "id": "5",
+      "nome": "Educação"
+    },
+    {
+      "id": "6",
+      "nome": "Lazer"
+    },
+    {
+      "id": "7",
+      "nome": "Compras"
+    },
+    {
+      "id": "8",
+      "nome": "Contas"
+    },
+    {
+      "id": "9",
+      "nome": "Outros"
+    }
+  ],
+  "gastos": [
+    {
+      "id": "1",
+      "descricao": "Mercado",
+      "valor": 250,
+      "categoriaId": 1,
+      "data": "2026-06-08",
+      "tipo": "saida"
+    },
+    {
+      "id": "2",
+      "descricao": "Conta de luz",
+      "valor": 120,
+      "categoriaId": 8,
+      "data": "2026-06-12",
+      "tipo": "saida"
+    },
+    {
+      "id": "3",
+      "descricao": "Farmácia",
+      "valor": 45.5,
+      "categoriaId": 4,
+      "data": "2026-06-20",
+      "tipo": "saida"
+    },
+    {
+      "id": "4",
+      "descricao": "Mercado",
+      "valor": 280,
+      "categoriaId": 1,
+      "data": "2026-07-05",
+      "tipo": "saida"
+    },
+    {
+      "id": "5",
+      "descricao": "Uber",
+      "valor": 35,
+      "categoriaId": 3,
+      "data": "2026-07-09",
+      "tipo": "saida"
+    },
+    {
+      "id": "6",
+      "descricao": "Internet",
+      "valor": 100,
+      "categoriaId": 8,
+      "data": "2026-07-10",
+      "tipo": "saida"
+    },
+    {
+      "id": "7",
+      "descricao": "Show",
+      "valor": 150,
+      "categoriaId": 6,
+      "data": "2026-07-18",
+      "tipo": "saida"
+    },
+    {
+      "id": "8",
+      "descricao": "Livro",
+      "valor": 60,
+      "categoriaId": 5,
+      "data": "2026-07-22",
+      "tipo": "saida"
+    },
+    {
+      "id": "9",
+      "descricao": "Mercado",
+      "valor": 300,
+      "categoriaId": 1,
+      "data": "2026-08-03",
+      "tipo": "saida"
+    },
+    {
+      "id": "10",
+      "descricao": "Gasolina",
+      "valor": 200,
+      "categoriaId": 3,
+      "data": "2026-08-11",
+      "tipo": "saida"
+    },
+    {
+      "id": "11",
+      "descricao": "Tênis",
+      "valor": 250,
+      "categoriaId": 7,
+      "data": "2026-08-15",
+      "tipo": "saida"
+    },
+    {
+      "id": "12",
+      "descricao": "Conta de água",
+      "valor": 80,
+      "categoriaId": 8,
+      "data": "2026-08-20",
+      "tipo": "saida"
+    },
+    {
+      "id": "13",
+      "descricao": "Restaurante",
+      "valor": 90,
+      "categoriaId": 1,
+      "data": "2026-08-27",
+      "tipo": "saida"
+    },
+    {
+      "id": "14",
+      "descricao": "Salário",
+      "valor": 1500,
+      "categoriaId": 9,
+      "data": "2026-09-05",
+      "tipo": "entrada"
+    },
+    {
+      "id": "15",
+      "descricao": "Posto de gasolina",
+      "valor": 70,
+      "categoriaId": 3,
+      "data": "2026-09-14",
+      "tipo": "saida"
+    },
+    {
+      "id": "16",
+      "descricao": "Cinema",
+      "valor": 100,
+      "categoriaId": 6,
+      "data": "2026-09-14",
+      "tipo": "saida"
+    },
+    {
+      "id": "17",
+      "descricao": "Mercado",
+      "valor": 180,
+      "categoriaId": 1,
+      "data": "2026-09-15",
+      "tipo": "saida"
+    },
+    {
+      "id": "18",
+      "descricao": "Mercado",
+      "valor": 210,
+      "categoriaId": 1,
+      "data": "2026-10-02",
+      "tipo": "saida"
+    },
+    {
+      "id": "19",
+      "descricao": "Conta de luz",
+      "valor": 130,
+      "categoriaId": 8,
+      "data": "2026-10-06",
+      "tipo": "saida"
+    },
+    {
+      "id": "20",
+      "descricao": "Ônibus",
+      "valor": 25,
+      "categoriaId": 3,
+      "data": "2026-10-08",
+      "tipo": "saida"
+    },
+    {
+      "id": "21",
+      "descricao": "Freela",
+      "valor": 400,
+      "categoriaId": 9,
+      "data": "2026-10-10",
+      "tipo": "entrada"
+    },
+    {
+      "id": "22",
+      "descricao": "Curso online",
+      "valor": 120,
+      "categoriaId": 5,
+      "data": "2026-10-12",
+      "tipo": "saida"
+    },
+    {
+      "id": "23",
+      "descricao": "Lanche",
+      "valor": 32.9,
+      "categoriaId": 1,
+      "data": "2026-10-15",
+      "tipo": "saida"
+    },
+    {
+      "id": "24",
+      "descricao": "Consulta médica",
+      "valor": 180,
+      "categoriaId": 4,
+      "data": "2026-10-20",
+      "tipo": "saida"
+    },
+    {
+      "id": "25",
+      "descricao": "Presente",
+      "valor": 85,
+      "categoriaId": 7,
+      "data": "2026-10-24",
+      "tipo": "saida"
+    },
+    {
+      "descricao": "Netflix",
+      "valor": 35,
+      "categoriaId": 6,
+      "data": "2026-11-03",
+      "tipo": "saida",
+      "id": "7y6AufgmOnc"
+    },
+    {
+      "descricao": "Amazon",
+      "valor": 55,
+      "categoriaId": 6,
+      "data": "2026-11-12",
+      "tipo": "saida",
+      "id": "XWmAYN5kx7Y"
+    }
+  ],
+  "limites": [
+    {
+      "id": "1",
+      "mes": "2026-07",
+      "valor": 800
+    },
+    {
+      "id": "2",
+      "mes": "2026-08",
+      "valor": 1000
+    },
+    {
+      "id": "3",
+      "mes": "2026-09",
+      "valor": 1000
+    },
+    {
+      "id": "4",
+      "mes": "2026-10",
+      "valor": 1200
+    },
+    {
+      "mes": "2026-11",
+      "valor": 2300,
+      "id": "5"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

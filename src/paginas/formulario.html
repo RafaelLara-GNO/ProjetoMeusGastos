@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Gastos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/formulario.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO SUPERIOR -->
+    <header class="topo">
+        <button type="button" class="botao-menu" id="abrirMenu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1><a href="./index.html">Meus Gastos</a></h1>
+        <button type="button" class="botao-tema" id="botao-tema">Ativar modo escuro</button>
+    </header>
+
+    <div class="layout">
+
+        <!-- BARRA LATERAL ESQUERDA -->
+        <aside class="menu" id="menu" aria-label="Menu de páginas">
+            <div class="menu-interno">
+                <div class="menu-cabecalho">
+                    <span>Menu</span>
+                    <button type="button" class="fechar-menu" id="fecharMenu" aria-label="Fechar menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+
+                <!-- ÍCONES DA BARRA ESQUERDA -->
+                <nav>
+                    <ul class="menu-links">
+                        <li>
+                            <a href="./index.html">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>
+                                Página Inicial
+                            </a>
+                        </li>
+                        <li>
+                            <a href="formulario.html" class="ativo" aria-current="page">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                                Novo Gasto
+                            </a>
+                        </li>
+                        <li>
+                            <a href="lista-gastos.html">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                                Lista de Gastos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="editar-gastos.html">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>
+                                Editar Gastos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="limite-mensal.html">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+                                Limite Mensal
+                            </a>
+                        </li>
+                        <li>
+                            <a href="categorias.html">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+                                Categorias
+                            </a>
+                        </li>
+                        <li>
+                            <a href="resumo-mensal.html">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                                Resumo Mensal
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="fundo-menu" id="fundoMenu"></div>
+
+        <!-- PRINCIPAL DO FORMULÁRIO DE GASTOS -->
+        <main class="area-conteudo">
+            <div class="conteudo">
+                <h2 class="titulo">Novo gasto</h2>
+
+                <div class="row">
+                    <div class="col-12">
+
+                        <form id="formGasto" class="secao-categoria">
+                            <h3 class="subtitulo">Adicionar gasto</h3>
+
+                            <div class="filtro">
+                                <label for="descricao">Nome</label>
+                                <input type="text" id="descricao" placeholder="Ex: Mercado">
+                            </div>
+
+                            <div class="filtro">
+                                <label for="valor">Valor</label>
+                                <input type="number" step="0.01" min="0" id="valor" placeholder="80,00">
+                            </div>
+
+                            <div class="filtro">
+                                <label for="Cat">Categoria</label>
+                                <select id="Cat"></select>
+                            </div>
+
+                            <div class="filtro">
+                                <label for="Data">Data</label>
+                                <input type="date" id="Data">
+                            </div>
+
+                            <!-- BOTÕES DE AÇÕES DENTRO DO FORMULÁRIO -->
+                            <div class="botoes-form">
+                                <button type="submit" id="btnSalvar" class="botao">Adicionar novo gasto</button>
+                                <a href="categorias.html" class="botao botao-link">Editar ou excluir categoria</a>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/formulario.js"></script>
+</body>
+</html>

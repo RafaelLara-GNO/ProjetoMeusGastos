@@ -1,0 +1,262 @@
+
+/* MODO ESCURO - MEUS GASTOS */
+
+// Verifica se existe um tema salvo no navegador
+const temaSalvo = localStorage.getItem("temaMeusGastos");
+
+// Aplica o tema salvo ao abrir a página
+if (temaSalvo === "escuro") {
+    document.body.classList.add("modo-escuro");
+}
+
+// Localiza o botão do modo escuro
+const botaoTema = document.getElementById("botao-tema");
+
+// Atualiza o texto do botão
+function atualizarTextoBotao() {
+    if (!botaoTema) return;
+
+    if (document.body.classList.contains("modo-escuro")) {
+        botaoTema.textContent = "Ativar modo claro";
+    } else {
+        botaoTema.textContent = "Ativar modo escuro";
+    }
+}
+
+// Atualiza o botão quando a página abre
+atualizarTextoBotao();
+
+// Faz o botão alternar entre os temas
+if (botaoTema) {
+    botaoTema.addEventListener("click", function () {
+
+        const modoEscuroAtivo =
+            document.body.classList.toggle("modo-escuro");
+
+        // Salva a preferência do usuário
+        localStorage.setItem(
+            "temaMeusGastos",
+            modoEscuroAtivo ? "escuro" : "claro"
+        );
+
+        atualizarTextoBotao();
+    });
+}
+
+
+/* PESQUISA, FILTRO E CARREGAMENTO DOS GASTOS */
+
+// Localiza os elementos da página
+const campoPesquisa = document.getElementById("pesquisa");
+const filtroCategoria = document.getElementById("categoria");
+const corpoListaGastos = document.getElementById("lista-gastos");
+
+if (campoPesquisa && filtroCategoria && corpoListaGastos) {
+
+    // Guarda as linhas da tabela
+    let linhasGastos = [];
+
+    // Normaliza textos para facilitar a pesquisa
+    function normalizarTexto(texto) {
+        return String(texto ?? "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+    }
+    // Transforma os nomes das categorias para exibição
+function formatarCategoria(categoria) {
+
+    const categorias = {
+        alimentacao: "Alimentação",
+        transporte: "Transporte",
+        moradia: "Moradia",
+        lazer: "Lazer",
+        outros: "Outros"
+    };
+
+    const chave = normalizarTexto(categoria);
+
+    return categorias[chave] || categoria;
+}
+
+    // Formata a data para o padrão brasileiro
+    function formatarData(data) {
+        if (!data) return "";
+
+        const texto = String(data);
+
+        if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
+            const [ano, mes, dia] = texto.split("-");
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        return texto;
+    }
+
+    // Formata o valor em reais
+    function formatarValor(valor) {
+        if (valor === "" || valor === null || valor === undefined) {
+            return "";
+        }
+
+        let numero = valor;
+
+        if (typeof valor !== "number") {
+            let texto = String(valor).trim()
+                .replace(/R\$/gi, "")
+                .replace(/\s/g, "");
+
+            if (texto.includes(",")) {
+                texto = texto.replace(/\./g, "").replace(",", ".");
+            }
+
+            numero = Number(texto);
+        }
+
+        if (!Number.isFinite(numero)) {
+            return String(valor);
+        }
+
+        return new Intl.NumberFormat("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        }).format(numero);
+    }
+
+    // Cria uma linha da tabela para cada gasto
+    function criarLinhaGasto(gasto) {
+
+        const linha = document.createElement("tr");
+
+        const descricao = gasto.descricao ?? gasto.nome ?? "";
+        const categoria = formatarCategoria(
+    gasto.categoria ?? gasto.Cat ?? ""
+);
+        const data = gasto.data ?? gasto.Data ?? "";
+        const valor = gasto.valor ?? gasto.Valor ?? "";
+
+        const informacoes = [
+            descricao,
+            categoria,
+            formatarData(data),
+            formatarValor(valor)
+        ];
+
+        informacoes.forEach(function (informacao) {
+            const celula = document.createElement("td");
+            celula.textContent = informacao;
+            linha.appendChild(celula);
+        });
+
+        return linha;
+    }
+
+    // Mensagem para quando não houver resultados
+    const linhaSemResultados = document.createElement("tr");
+    const celulaSemResultados = document.createElement("td");
+
+    celulaSemResultados.colSpan = 4;
+    celulaSemResultados.textContent = "Nenhum gasto encontrado.";
+
+    linhaSemResultados.appendChild(celulaSemResultados);
+    linhaSemResultados.hidden = true;
+
+    // Carrega os gastos salvos no navegador
+    function carregarGastos() {
+
+        const dadosSalvos = localStorage.getItem("gastos");
+
+        if (dadosSalvos !== null) {
+
+            try {
+                const gastos = JSON.parse(dadosSalvos);
+
+                if (Array.isArray(gastos)) {
+
+                    corpoListaGastos.innerHTML = "";
+
+                    gastos.forEach(function (gasto) {
+
+                        if (gasto && typeof gasto === "object") {
+                            const linha = criarLinhaGasto(gasto);
+                            corpoListaGastos.appendChild(linha);
+                        }
+
+                    });
+                }
+
+            } catch (erro) {
+                console.error("Erro ao carregar os gastos:", erro);
+            }
+        }
+
+        // Atualiza as linhas disponíveis na tabela
+        linhasGastos = Array.from(
+            corpoListaGastos.querySelectorAll("tr")
+        );
+
+        corpoListaGastos.appendChild(linhaSemResultados);
+
+        filtrarGastos();
+    }
+
+    // Pesquisa e filtra os gastos
+    function filtrarGastos() {
+
+        const termoPesquisa = normalizarTexto(
+            campoPesquisa.value
+        );
+
+        const categoriaSelecionada = normalizarTexto(
+            filtroCategoria.value
+        );
+
+        let quantidadeVisivel = 0;
+
+        linhasGastos.forEach(function (linha) {
+
+            const descricao = normalizarTexto(
+                linha.cells[0].textContent
+            );
+
+            const categoria = normalizarTexto(
+                linha.cells[1].textContent
+            );
+
+            const correspondePesquisa =
+                descricao.includes(termoPesquisa);
+
+            const correspondeCategoria =
+                categoriaSelecionada === "todas" ||
+                categoria === categoriaSelecionada;
+
+            const mostrar =
+                correspondePesquisa && correspondeCategoria;
+
+            linha.hidden = !mostrar;
+
+            if (mostrar) {
+                quantidadeVisivel++;
+            }
+        });
+
+        linhaSemResultados.hidden = quantidadeVisivel > 0;
+    }
+
+    // Pesquisa enquanto a pessoa digita
+    campoPesquisa.addEventListener("input", filtrarGastos);
+
+    // Filtra quando a categoria muda
+    filtroCategoria.addEventListener("change", filtrarGastos);
+
+    // Atualiza a lista quando os dados mudam em outra aba
+    window.addEventListener("storage", function (evento) {
+        if (evento.key === "gastos") {
+            carregarGastos();
+        }
+    });
+
+    // Carrega a lista ao abrir a página
+    carregarGastos();
+}

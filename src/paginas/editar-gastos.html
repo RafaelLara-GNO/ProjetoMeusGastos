@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Gasto | Meus Gastos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/editar-gastos.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="topbar cabecalho-principal">
+        <a href="./index.html" class="logo">Meus Gastos</a>
+
+        <button type="button" id="btn-tema" class="botao-tema" aria-pressed="false">
+            Ativar modo escuro
+        </button>
+    </header>
+
+    <div class="page-layout layout-principal" id="pageLayout">
+
+        <!-- Menu lateral -->
+        <aside class="sidebar" id="menu" aria-label="Menu de páginas">
+            <div class="menu-interno">
+                <div class="menu-cabecalho">
+                    <span>Menu</span>
+                    <button type="button" class="fechar-menu" id="fecharMenu" aria-label="Fechar menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+                <nav>
+                    <ul class="menu-links">
+                        <li><a href="./index.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>
+                            Página Inicial</a></li>
+                        <li><a href="formulario.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                            Novo Gasto</a></li>
+                        <li><a href="lista-gastos.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                            Lista de Gastos</a></li>
+                        <li><a href="editar-gastos.html" class="ativo" aria-current="page">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>
+                            Editar Gastos</a></li>
+                        <li><a href="limite-mensal.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+                            Limite Mensal</a></li>
+                        <li><a href="categorias.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+                            Categorias</a></li>
+                        <li><a href="resumo-mensal.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                            Resumo Mensal</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="fundo-menu" id="fundoMenu"></div>
+
+        <!-- Área da página -->
+        <main class="main-content">
+
+            <button
+                type="button"
+                id="abrirMenu"
+                class="abrir-menu"
+                aria-label="Abrir menu"
+                aria-controls="menu"
+                aria-expanded="false"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span>Menu</span>
+            </button>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Editar Gasto</h1>
+                    <p class="subtitle">
+                        Atualize as informações do seu gasto.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Alerta de feedback (Sucesso / Erro) -->
+            <div id="feedback-banner" class="feedback-banner" role="alert" hidden></div>
+
+            <!-- Formulário -->
+            <section class="expense-card">
+
+                <div class="section-heading">
+                    <h2>Informações do Gasto</h2>
+                    <p>Altere os dados do lançamento abaixo.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="gasto-selecionado">Lançamento</label>
+                    <select id="gasto-selecionado" required>
+                        <option value="">Carregando lançamentos...</option>
+                    </select>
+                </div>
+
+                <form id="form-editar-gasto" action="#" method="post" novalidate>
+
+                    <div class="form-grid">
+
+                        <!-- Descrição -->
+                        <div class="form-group">
+                            <label for="descricao">Descrição</label>
+                            <input
+                                type="text"
+                                id="descricao"
+                                name="descricao"
+                                placeholder="Ex.: Supermercado"
+                                required
+                            >
+                            <span class="field-error" id="erro-descricao"></span>
+                        </div>
+
+                        <!-- Categoria -->
+                        <div class="form-group">
+                            <label for="categoria">Categoria</label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Carregando categorias...</option>
+                            </select>
+                            <span class="field-error" id="erro-categoria"></span>
+                        </div>
+
+                        <!-- Valor -->
+                        <div class="form-group">
+                            <label for="valor">Valor (R$)</label>
+                            <input
+                                type="number"
+                                id="valor"
+                                name="valor"
+                                class="valor-negativo"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="0,00"
+                                required
+                            >
+                            <span class="field-error" id="erro-valor"></span>
+                        </div>
+
+                        <!-- Data -->
+                        <div class="form-group">
+                            <label for="data">Data</label>
+                            <input
+                                type="date"
+                                id="data"
+                                name="data"
+                                required
+                            >
+                            <span class="field-error" id="erro-data"></span>
+                        </div>
+
+                    </div>
+
+                    <!-- Tipo de movimentação -->
+                    <fieldset class="type-fieldset">
+                        <legend>Tipo de movimentação</legend>
+
+                        <div class="type-row">
+                            <div class="type-options">
+
+                                <label class="type-option option-saida selected">
+                                    <input
+                                        type="radio"
+                                        name="tipo"
+                                        value="saida"
+                                        checked
+                                    >
+                                    <span class="type-icon">↗</span>
+                                    Saída
+                                </label>
+
+                                <label class="type-option option-entrada">
+                                    <input
+                                        type="radio"
+                                        name="tipo"
+                                        value="entrada"
+                                    >
+                                    <span class="type-icon">↙</span>
+                                    Entrada
+                                </label>
+
+                            </div>
+
+                            <!-- Indicador visual de quantia positiva ou negativa -->
+                            <div id="quantia-indicador" class="amount-indicator negativo" aria-live="polite">
+                                <span id="quantia-badge" class="amount-badge">Quantia negativa</span>
+                                <strong id="quantia-preview" class="amount-value">- R$ 250,00</strong>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Limite mensal -->
+                    <div class="budget-info" id="budget-box">
+                        <div class="budget-icon">▤</div>
+
+                        <div class="budget-text">
+                            <span>Limite mensal definido:</span>
+                            <strong id="limite-mensal-valor">R$ 1.000,00 </strong>
+                            <small id="alerta-limite" class="budget-warning" hidden>
+                                Atenção: este valor ultrapassa o limite mensal.
+                            </small>
+                        </div>
+
+                        <button type="button" id="btn-editar-limite" class="budget-link" aria-label="Configurar limite" title="Alterar limite mensal">
+                            ›
+                        </button>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="form-actions">
+                        <button
+                            type="button"
+                            id="btn-cancelar"
+                            class="button button-secondary"
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                        >
+                            Salvar Alterações
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/editar-gastos.js"></script>
+</body>
+</html>
